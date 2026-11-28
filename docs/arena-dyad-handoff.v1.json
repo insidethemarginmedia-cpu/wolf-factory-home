@@ -1,0 +1,92 @@
+{
+  "schema": "wolf.home.dyad.handoff/v1",
+  "purpose": "Public-safe Home-side contract evidence and owner requirements for Arena DYAD integration. This is not an activation request or a DYAD wire schema.",
+  "status": "OWNER_CONTRACT_REQUIRED",
+  "homeReference": {
+    "mergedFoundationCommit": "e187fda06bbdc46b4f3af8cd27ebb82465c75684",
+    "reviewCandidatePullRequest": 4,
+    "reviewCandidateCommit": "0ddebd8c3c41b570c7fbfe091b0d6567aca236cb",
+    "candidateExecutorCommit": "1c13579433540d377d254fda3089216d2925c60f",
+    "candidateQualification": "REVIEW_ONLY_VALIDATE_PASSED_MISSION_JOBS_SKIPPED",
+    "activation": "NOT_AUTHORIZED"
+  },
+  "homeInterfaces": {
+    "missionEntry": {
+      "eventType": "wolf-private-ci",
+      "schemaVersion": 1,
+      "requiredFields": [
+        "schemaVersion",
+        "missionId",
+        "repository",
+        "sha",
+        "issuedAt"
+      ],
+      "optionalFields": [
+        "checks",
+        "attempt",
+        "requestedBy"
+      ],
+      "senderIdentitySource": "GitHub event envelope",
+      "deliveryIdentitySource": "GitHub-assigned run ID",
+      "scope": "candidate only; this does not imply that the listener is active"
+    },
+    "callbackModel": {
+      "schema": "wolf.worker.callback/v1",
+      "scope": "synthetic local journal harness only",
+      "signatureModel": "Ed25519 detached signature over canonical allowlisted fields",
+      "productionContractEstablished": false
+    },
+    "journalModel": {
+      "schema": "wolf.private-ci.journal/v2",
+      "persistence": "local filesystem snapshot with same-host process lock",
+      "crossHostDurability": false,
+      "productionWorkerWiring": false
+    }
+  },
+  "arenaDyadBinding": {
+    "owner": "Arena DYAD",
+    "authoritativeContractStatus": "NOT_PRESENT_IN_ACCESSIBLE_HOME_EVIDENCE",
+    "authoritativeContractReference": null,
+    "wireFormatDefinedByHome": false,
+    "activation": "BLOCKED_PENDING_OWNER_CONTRACT_AND_AUTHORIZATION",
+    "requiredOwnerEvidence": [
+      "The authoritative, versioned existing DYAD host-binding and activation interface, including its supported request operation and the boundary between construction integration and Home verification.",
+      "The execution principal, authorized host scope, grant and revocation model, and evidence that the selected runtime identity is compatible with the requested execution.",
+      "The owner-approved mapping between Home mission identity and DYAD or Build Wolf request/result identity, including idempotency and replay behavior, without widening private-selector visibility.",
+      "The durable-state owner and restart/recovery semantics for dispatched work, leases, fencing, ambiguous outcomes, cancellation, and proof of no effect before retry.",
+      "The actual callback or result-query contract: authenticated sender, canonicalization and key-rotation rules, replay handling, outcome meanings, and terminal receipt correlation. Compare the authoritative contract with the local synthetic model; do not assume compatibility.",
+      "The supported execution environment and exact executor identity, including isolation and ownership boundaries for private data.",
+      "Mission-specific EUR 0 cost, billing, and provider authorization evidence before any worker acceptance run."
+    ]
+  },
+  "acceptanceEvidenceRequired": [
+    "One authorized native Build Wolf request is executed by the existing DYAD construction integration.",
+    "The generated application is functionally checked and has an interactive preview.",
+    "An independent verifier validates the result and its terminal receipt.",
+    "Durable recovery is demonstrated across process restart without replaying work with an unknown external effect."
+  ],
+  "policy": {
+    "EUR_SPEND": 0,
+    "COST_UNKNOWN": "DENY",
+    "PAID_FALLBACK": "DENY",
+    "TRIAL_CREDIT": "DENY",
+    "UNVERIFIED_PROVIDER": "DENY",
+    "ENTITLEMENT_BYPASS": "DENY",
+    "JULES": "DENY"
+  },
+  "nonClaims": [
+    "resident Factory host is bound or active",
+    "a real worker has executed a mission",
+    "a private callback or receipt has been independently verified",
+    "native construction or an interactive preview has been accepted",
+    "production durable recovery is enabled",
+    "any provider, billing path, or host has been authorized"
+  ],
+  "evidenceFiles": [
+    "scripts/private-ci-mission.mjs",
+    "scripts/private-ci-listener.mjs",
+    ".github/workflows/mission-listener.yml",
+    "scripts/private-ci-journal.mjs",
+    "docs/integration-contract.md"
+  ]
+}

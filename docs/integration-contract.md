@@ -380,4 +380,7 @@ owner-controlled adapter only after verifying its API, exact execution identity,
 zero-cost policy, fencing/idempotency guarantees, durable callback/receipt path,
 and isolation. Dyad remains a possible future construction worker only: no
 supported automation API is assumed, no Dyad action was invoked, and its use must
-not duplicate Work's activation mission or the existing controller.
+not duplicate Work's activation mission or the existing controller. The public-safe,
+machine-checked Home-to-Arena DYAD handoff is recorded in
+[`arena-dyad-handoff.v1.json`](arena-dyad-handoff.v1.json); it lists owner evidence
+requirements without inventing a DYAD host-binding wire schema.
